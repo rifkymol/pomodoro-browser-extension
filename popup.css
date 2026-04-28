@@ -1,0 +1,131 @@
+:root {
+  --work-main: #db2f2f;
+  --work-soft: #ffd8d8;
+  --rest-main: #1f8b4c;
+  --rest-soft: #d4f5df;
+  --text-main: #1f1f1f;
+  --text-muted: #6a6a6a;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  background: linear-gradient(140deg, #fff4f4 0%, #fff 55%);
+  color: var(--text-main);
+}
+
+.app {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mode-badge {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--work-main);
+  background: var(--work-soft);
+}
+
+.session-count {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timer-card {
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid #f1d7d7;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  text-align: center;
+}
+
+.timer-label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.timer-display {
+  margin: 8px 0 0;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--work-main);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  color: #fff;
+  background: var(--work-main);
+}
+
+.btn--secondary {
+  color: var(--text-main);
+  background: #f1f1f1;
+}
+
+.app[data-mode="rest"] {
+  background: transparent;
+}
+
+.app[data-mode="rest"] .mode-badge {
+  color: var(--rest-main);
+  background: var(--rest-soft);
+}
+
+.app[data-mode="rest"] .timer-card {
+  border-color: #cde9d7;
+}
+
+.app[data-mode="rest"] .timer-display {
+  color: var(--rest-main);
+}
+
+.app[data-mode="rest"] .btn--primary {
+  background: var(--rest-main);
+}
+
+@media (max-width: 360px) {
+  .timer-display {
+    font-size: 48px;
+  }
+}

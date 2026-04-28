@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rest Mode</title>
+    <link rel="stylesheet" href="rest.css" />
+  </head>
+  <body>
+    <main class="rest-room">
+      <section class="hero">
+        <p class="badge">Rest Mode Aktif</p>
+        <h1>Ambil jeda kecil. Fokus berikutnya akan lebih enak dijalani.</h1>
+        <p class="lead">Tutup bahu, turunkan ritme, dan biarkan 5 menit ini benar-benar jadi ruang istirahat digital Anda.</p>
+      </section>
+
+      <section class="dashboard">
+        <article class="timer-panel">
+          <p class="panel-label">Sisa waktu</p>
+          <h2 class="timer" id="timerDisplay">05:00</h2>
+          <p class="warning" id="warningText" hidden></p>
+        </article>
+
+        <article class="breathing-panel">
+          <div class="breathing-stage" id="breathingStage">Tarik nafas...</div>
+          <div class="breathing-circle-wrap">
+            <div class="breathing-circle"></div>
+          </div>
+          <p class="breathing-hint">Ikuti ritme lingkaran: tarik, tahan, lalu buang perlahan.</p>
+
+          <div class="activity-suggestions">
+            <h4>💡 Atau coba lakukan ini:</h4>
+            <div class="activity-item">
+              <span class="activity-icon">🚶</span>
+              <div>
+                <strong>Jalan-jalan sebentar</strong>
+                <p>Berdiri dan kelilingi ruanganmu 1–2 menit. Biarkan mata istirahat dari layar.</p>
+              </div>
+            </div>
+            <div class="activity-item">
+              <span class="activity-icon">🌬️</span>
+              <div>
+                <strong>Tarik nafas dalam</strong>
+                <p>Hirup 4 detik → Tahan 4 detik → Buang perlahan 6 detik. Ulangi 3–4 kali untuk menenangkan pikiran.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="message-panel">
+        <p class="panel-label">Pengingat kecil</p>
+        <blockquote id="motivationText">Ambil jeda pendek sekarang supaya energi kerja tidak jatuh di sesi berikutnya.</blockquote>
+      </section>
+
+      <section class="actions">
+        <button class="pause-button" id="pauseRestBtn" type="button">⏸ Pause</button>
+        <button class="skip-button" id="skipRestBtn" type="button">⏩ Skip Rest</button>
+      </section>
+    </main>
+
+    <script src="rest.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Break Decision</title>
+    <style>
+      :root {
+        --bg-top: #fff1e7;
+        --bg-bottom: #ffe4e1;
+        --ink: #202020;
+        --muted: #6f625f;
+        --accent: #d9483b;
+        --accent-soft: #ffe0db;
+        --surface: rgba(255, 255, 255, 0.9);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 32%),
+          linear-gradient(155deg, var(--bg-top), var(--bg-bottom));
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+
+      .card {
+        width: min(100%, 360px);
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 24px;
+        box-shadow: 0 24px 60px rgba(115, 47, 33, 0.18);
+        padding: 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.1;
+      }
+
+      p {
+        margin: 14px 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .art {
+        margin: 22px 0;
+        height: 132px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.8), transparent 20%),
+          linear-gradient(135deg, #ffdfd7, #ffd1c7);
+      }
+
+      .art::before,
+      .art::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(217, 72, 59, 0.18);
+      }
+
+      .art::before {
+        width: 170px;
+        height: 170px;
+        right: -28px;
+        top: 22px;
+      }
+
+      .art::after {
+        width: 120px;
+        height: 120px;
+        left: -18px;
+        bottom: -20px;
+      }
+
+      .tomato {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 56px;
+      }
+
+      .actions {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      button {
+        border: none;
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .primary {
+        color: white;
+        background: linear-gradient(135deg, #1e8e62, #53b38f);
+        box-shadow: 0 16px 30px rgba(30, 142, 98, 0.26);
+      }
+
+      .secondary {
+        color: var(--accent);
+        background: white;
+        border: 1px solid rgba(217, 72, 59, 0.16);
+      }
+
+      .status {
+        min-height: 22px;
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">Pomodoro selesai</p>
+      <h1>Sesi kerja selesai! 🍅 Mau istirahat?</h1>
+      <p>Pilih jeda sebentar untuk reset fokus, atau skip kalau memang ingin lanjut sekarang.</p>
+
+      <div class="art" aria-hidden="true">
+        <div class="tomato">🍅</div>
+      </div>
+
+      <section class="actions">
+        <button class="primary" id="confirmRestBtn" type="button">✅ Ya, Istirahat</button>
+        <button class="secondary" id="skipRestBtn" type="button">⏩ Skip, Lanjut Kerja</button>
+      </section>
+
+      <p class="status" id="statusText"></p>
+    </main>
+
+    <script src="confirmation.js" type="module"></script>
+  </body>
+</html>

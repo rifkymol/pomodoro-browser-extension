@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro Focus Timer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app" id="app" data-mode="work">
+      <header class="app__header">
+        <p class="mode-badge" id="modeBadge">Work Session</p>
+        <p class="session-count">Completed: <strong id="sessionCounter">0</strong></p>
+      </header>
+
+      <section class="timer-card" aria-live="polite">
+        <p class="timer-label" id="timerLabel">Focus Time</p>
+        <h1 class="timer-display" id="timerDisplay">25:00</h1>
+      </section>
+
+      <section class="controls">
+        <button class="btn btn--primary" id="startPauseBtn" type="button">Start</button>
+        <button class="btn btn--secondary" id="resetBtn" type="button">Reset</button>
+      </section>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
